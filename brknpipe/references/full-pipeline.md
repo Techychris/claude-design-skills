@@ -1,6 +1,6 @@
 # Full mode
 
-Read this only in Full mode. The review barrier, stopping rules, token rules, and run summary in SKILL.md apply. The Full-mode cycle budgets below govern retries. Full mode adds subtasks, weighted rubrics, assembly, and a project-level review.
+Read this only in Full mode. The review barrier, stopping rules, token rules, and run summary in SKILL.md apply. The Full-mode cycle budgets below govern retries, subject to the shared global budget and mandatory requirement/evidence coverage in assurance.md. Full mode adds subtasks, weighted rubrics, assembly, and a project-level review.
 
 **Flow:** PLAN → RUBRIC → WORK → BREAK-IT (code) → SUBTASK REVIEW (≤2 cycles) → ASSEMBLE → PROJECT REVIEW (≤2 cycles, with in-budget revisions) → SELECT RESULT → SUMMARY
 
@@ -23,7 +23,7 @@ Read this only in Full mode. The review barrier, stopping rules, token rules, an
 - Take checks from the user's stated requirements, word for word where possible.
 - Assign each scored size or mechanism check to a named criterion before work. Mark any unweighted observation diagnostic.
 - For docs and analysis, add a mechanism check: does the core causal claim give the reason behind the symptom, or stop at the symptom? (This is a heuristic, not tested.)
-- **Score** = Σ (criterion weight × share of its checks passed). For rubric scores within 5 points of a pass mark of 85+, score once more independently within the same cycle and keep the lower result. This planned calibration is the only repeat scoring of unchanged work. A rubric passes when its unrounded score meets the pass mark and all explicitly critical checks pass. Independent tests use their own verdict.
+- **Score** = Σ (criterion weight × share of its checks passed). For rubric scores within 5 points of a pass mark of 85+, score once more independently within the same cycle and keep the lower result. This planned borderline re-score (not empirical calibration) is the only repeat scoring of unchanged work. A rubric passes when its unrounded score meets the pass mark and all mandatory checks pass and have current evidence. Independent tests use their own verdict.
 - If memory holds a rubric that passed for this task type, reuse and refine it.
 
 ## 3. Work
@@ -60,7 +60,7 @@ Read this only in Full mode. The review barrier, stopping rules, token rules, an
 
 ## 7. Apply findings
 
-Apply findings before the next available cycle. After the budget is exhausted, select a previously checked version and report unresolved findings. Mark the selected version complete only if its required gates and components pass, its project rubric passes, and its independent integration tests pass when required. Return a partial result for any failed requirement or unavailable required gate. If those checks have no known failure and required review is missing or inconclusive, report verification pending. Keep each judgment tied to the version reviewed.
+Apply findings before the next available cycle. After the budget is exhausted, select a previously checked version and report unresolved findings. Mark the selected version complete only if its required gates and components pass, its project rubric passes, all mandatory IDs have passing version-bound evidence, and applicable assurance gates pass, and its independent integration tests pass when required. Return a partial result for any failed requirement or unavailable required gate. If those checks have no known failure and required review is missing or inconclusive, report verification pending. Keep each judgment tied to the version reviewed.
 
 ## Errors
 
