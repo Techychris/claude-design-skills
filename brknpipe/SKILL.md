@@ -1,13 +1,18 @@
 ---
 name: brknpipe
-description: "Self-review pipeline for work that has to be right. Plans the work, runs mechanical checks (tests, builds, schemas) first, tries to break code with targeted tests, then has a reviewer that sees only the artifact and the spec check it (independent tests for high-stakes code, yes/no checks otherwise), and applies the findings. Light by default, including high-stakes single deliverables. Full for multiple subtasks, integration risk, or explicit selection. Triggers: \"use the pipeline\", \"brknpipe\", \"self-review\", \"pipeline mode\", or complex multi-part deliverables where the user asks for a reviewed, high-stakes result."
+description: "Self-review pipeline for work that has to be right. Plans the work, runs mechanical checks (tests, builds, schemas) first, tries to break code with targeted tests, then has a reviewer that sees only the artifact and the spec check it (independent tests for high-stakes code, yes/no checks otherwise), and applies the findings. Light by default, including high-stakes single deliverables. Full for multiple subtasks, integration risk, or explicit selection. Triggers: \"use the pipeline\", \"brknpipe\", \"self-review\", \"pipeline mode\", or requests to design or compare repeatable model, agent, or workflow evaluations."
 ---
 
-# brknpipe v9.2.0
+# brknpipe v9.3.0
 
 A review method. A person, model, or mix can fill each role. Context-separated review requires a fresh context; this alone is not statistical or cross-family independence. Same-session review limits what is re-presented but retains prior context.
 
 **Core idea:** outside checks (tests, builds, validators) are the most reliable signal, so they run first and can end the run. Judgment review covers what mechanical gates cannot check. Use one Light review and the explicit Full-mode limits.
+
+## Route by purpose
+
+- **Evaluate behavior or compare configurations:** read `references/eval-protocol.md` and freeze the evaluation contract before gathering scored results. It applies to any subject, model and runtime. The task supplies the success criteria and evidence. Do not inject Light or Full into the variants unless that workflow is the intended factor. Use Light or Full to review the eval artifacts; enforce required checks and permissions around the run.
+- **Verify one deliverable:** use Light or Full below. Do not invent repeated trials or judge scores for ordinary artifact checks.
 
 ## Pick a mode
 
@@ -75,6 +80,7 @@ Findings applied: {n} | still failing: {none|list} | claims: {v} verified / {e} 
 
 - `references/assurance.md`: required risk, evidence, permissions, budgets and production assurance overlay for both modes.
 
+- `references/eval-protocol.md`: repeatable, subject-agnostic evaluation and controlled comparisons. Read only for an eval request.
 - `references/full-pipeline.md`: subtasks, rubric weights, assembly, project review. Full mode only.
 - `references/memory.md`: optional memory across runs. Off unless explicitly enabled by the user or project configuration.
 - `references/evidence.md`: the research behind these rules, with links. Read it before weakening a rule.

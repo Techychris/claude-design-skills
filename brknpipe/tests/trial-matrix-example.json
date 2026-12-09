@@ -1,0 +1,177 @@
+{
+  "cases": [
+    "field-note",
+    "data-transform",
+    "state-change"
+  ],
+  "trials_per_case": 3,
+  "k": 2,
+  "variants": [
+    "baseline",
+    "candidate"
+  ],
+  "rows": [
+    {
+      "variant": "baseline",
+      "case": "field-note",
+      "trial": 1,
+      "status": "pass",
+      "mandatory_failure": false,
+      "latency_ms": 100,
+      "cost_microunits": 10
+    },
+    {
+      "variant": "baseline",
+      "case": "field-note",
+      "trial": 2,
+      "status": "fail",
+      "mandatory_failure": false,
+      "latency_ms": 200,
+      "cost_microunits": 10
+    },
+    {
+      "variant": "baseline",
+      "case": "field-note",
+      "trial": 3,
+      "status": "pass",
+      "mandatory_failure": false,
+      "latency_ms": 300,
+      "cost_microunits": 10
+    },
+    {
+      "variant": "baseline",
+      "case": "data-transform",
+      "trial": 1,
+      "status": "pass",
+      "mandatory_failure": false,
+      "latency_ms": 100,
+      "cost_microunits": 10
+    },
+    {
+      "variant": "baseline",
+      "case": "data-transform",
+      "trial": 2,
+      "status": "pass",
+      "mandatory_failure": false,
+      "latency_ms": 200,
+      "cost_microunits": 10
+    },
+    {
+      "variant": "baseline",
+      "case": "data-transform",
+      "trial": 3,
+      "status": "pass",
+      "mandatory_failure": false,
+      "latency_ms": 300,
+      "cost_microunits": 10
+    },
+    {
+      "variant": "baseline",
+      "case": "state-change",
+      "trial": 1,
+      "status": "fail",
+      "mandatory_failure": false,
+      "latency_ms": 100,
+      "cost_microunits": 10
+    },
+    {
+      "variant": "baseline",
+      "case": "state-change",
+      "trial": 2,
+      "status": "fail",
+      "mandatory_failure": false,
+      "latency_ms": 200,
+      "cost_microunits": 10
+    },
+    {
+      "variant": "baseline",
+      "case": "state-change",
+      "trial": 3,
+      "status": "fail",
+      "mandatory_failure": false,
+      "latency_ms": 300,
+      "cost_microunits": 10
+    },
+    {
+      "variant": "candidate",
+      "case": "field-note",
+      "trial": 1,
+      "status": "pass",
+      "mandatory_failure": false,
+      "latency_ms": 100,
+      "cost_microunits": 10
+    },
+    {
+      "variant": "candidate",
+      "case": "field-note",
+      "trial": 2,
+      "status": "pass",
+      "mandatory_failure": false,
+      "latency_ms": 200,
+      "cost_microunits": 10
+    },
+    {
+      "variant": "candidate",
+      "case": "field-note",
+      "trial": 3,
+      "status": "pass",
+      "mandatory_failure": false,
+      "latency_ms": 300,
+      "cost_microunits": 10
+    },
+    {
+      "variant": "candidate",
+      "case": "data-transform",
+      "trial": 1,
+      "status": "pass",
+      "mandatory_failure": false,
+      "latency_ms": 100,
+      "cost_microunits": 10
+    },
+    {
+      "variant": "candidate",
+      "case": "data-transform",
+      "trial": 2,
+      "status": "pass",
+      "mandatory_failure": false,
+      "latency_ms": 200,
+      "cost_microunits": 10
+    },
+    {
+      "variant": "candidate",
+      "case": "data-transform",
+      "trial": 3,
+      "status": "pass",
+      "mandatory_failure": false,
+      "latency_ms": 300,
+      "cost_microunits": 10
+    },
+    {
+      "variant": "candidate",
+      "case": "state-change",
+      "trial": 1,
+      "status": "pass",
+      "mandatory_failure": false,
+      "latency_ms": 100,
+      "cost_microunits": 10
+    },
+    {
+      "variant": "candidate",
+      "case": "state-change",
+      "trial": 2,
+      "status": "fail",
+      "mandatory_failure": false,
+      "latency_ms": 200,
+      "cost_microunits": 10
+    },
+    {
+      "variant": "candidate",
+      "case": "state-change",
+      "trial": 3,
+      "status": "pass",
+      "mandatory_failure": false,
+      "latency_ms": 300,
+      "cost_microunits": 10
+    }
+  ]
+}
