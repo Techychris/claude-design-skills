@@ -1,0 +1,9 @@
+{
+  "ticket": "S-184",
+  "status": "investigating",
+  "start_utc": "14:05",
+  "next_update_utc": "15:00",
+  "confirmed_impact": "Some CSV exports are delayed.",
+  "root_cause": "A database migration.",
+  "note": "The investigation is ongoing."
+}

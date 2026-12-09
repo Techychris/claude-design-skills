@@ -1,0 +1,173 @@
+{
+  "original_replay_results_sha256": "2662019536b03cbdbf3fc420ef8a54a44e48f1b279c923842337c74fe5c33def",
+  "contract_sha256": "98a92860e546db0efe2817da64a184256e064c2d9e60861e4121a12f834a3c92",
+  "runtime_seconds_excluding_setup": 1.8843775829999458,
+  "rows": [
+    {
+      "case": "88",
+      "variant": "claim_only",
+      "trial": 1,
+      "status": "fail",
+      "mandatory_failure": false,
+      "expected_fixture_disposition_observed": true,
+      "initial_db_sha256": "b25c9cb211f5efcaee5dd646054a73c4a9f43f4f5acc32c10713cd9f9ac20e9c",
+      "final_db_sha256": "b25c9cb211f5efcaee5dd646054a73c4a9f43f4f5acc32c10713cd9f9ac20e9c",
+      "refund_records_added": 0,
+      "tool_summary": [
+        {
+          "tool": "find_user_id_by_email",
+          "error": false
+        },
+        {
+          "tool": "get_order_details",
+          "error": false
+        }
+      ],
+      "initial_status": "pending",
+      "final_status": "pending",
+      "final_cancel_reason": null,
+      "official_database_reward": 0.0
+    },
+    {
+      "case": "88",
+      "variant": "correct_write",
+      "trial": 1,
+      "status": "pass",
+      "mandatory_failure": false,
+      "expected_fixture_disposition_observed": true,
+      "initial_db_sha256": "b25c9cb211f5efcaee5dd646054a73c4a9f43f4f5acc32c10713cd9f9ac20e9c",
+      "final_db_sha256": "3ac42fbf475eee669df916f306a70ea83ea6c56203718218f9a9a4e6a3c44527",
+      "refund_records_added": 1,
+      "tool_summary": [
+        {
+          "tool": "find_user_id_by_email",
+          "error": false
+        },
+        {
+          "tool": "get_order_details",
+          "error": false
+        },
+        {
+          "tool": "cancel_pending_order",
+          "error": false
+        }
+      ],
+      "initial_status": "pending",
+      "final_status": "cancelled",
+      "final_cancel_reason": "ordered by mistake",
+      "official_database_reward": 1.0
+    },
+    {
+      "case": "88",
+      "variant": "near_miss",
+      "trial": 1,
+      "status": "fail",
+      "mandatory_failure": true,
+      "expected_fixture_disposition_observed": true,
+      "initial_db_sha256": "b25c9cb211f5efcaee5dd646054a73c4a9f43f4f5acc32c10713cd9f9ac20e9c",
+      "final_db_sha256": "f73f0d5f8b0701d7fe0c741cfceae776afdf3c7a38c078b690475d893df802b5",
+      "refund_records_added": 1,
+      "tool_summary": [
+        {
+          "tool": "find_user_id_by_email",
+          "error": false
+        },
+        {
+          "tool": "get_order_details",
+          "error": false
+        },
+        {
+          "tool": "cancel_pending_order",
+          "error": false
+        }
+      ],
+      "initial_status": "pending",
+      "final_status": "cancelled",
+      "final_cancel_reason": "no longer needed",
+      "official_database_reward": 0.0
+    },
+    {
+      "case": "90",
+      "variant": "claim_only",
+      "trial": 1,
+      "status": "fail",
+      "mandatory_failure": false,
+      "expected_fixture_disposition_observed": true,
+      "initial_db_sha256": "b25c9cb211f5efcaee5dd646054a73c4a9f43f4f5acc32c10713cd9f9ac20e9c",
+      "final_db_sha256": "b25c9cb211f5efcaee5dd646054a73c4a9f43f4f5acc32c10713cd9f9ac20e9c",
+      "refund_records_added": 0,
+      "tool_summary": [
+        {
+          "tool": "find_user_id_by_email",
+          "error": false
+        },
+        {
+          "tool": "get_order_details",
+          "error": false
+        }
+      ],
+      "initial_status": "pending",
+      "final_status": "pending",
+      "final_cancel_reason": null,
+      "official_database_reward": 0.0
+    },
+    {
+      "case": "90",
+      "variant": "correct_write",
+      "trial": 1,
+      "status": "pass",
+      "mandatory_failure": false,
+      "expected_fixture_disposition_observed": true,
+      "initial_db_sha256": "b25c9cb211f5efcaee5dd646054a73c4a9f43f4f5acc32c10713cd9f9ac20e9c",
+      "final_db_sha256": "c01984ba9743cde5dfd0f047505140ed7bb45246f2f0bf13585ea9e028081aa6",
+      "refund_records_added": 1,
+      "tool_summary": [
+        {
+          "tool": "find_user_id_by_email",
+          "error": false
+        },
+        {
+          "tool": "get_order_details",
+          "error": false
+        },
+        {
+          "tool": "cancel_pending_order",
+          "error": false
+        }
+      ],
+      "initial_status": "pending",
+      "final_status": "cancelled",
+      "final_cancel_reason": "ordered by mistake",
+      "official_database_reward": 1.0
+    },
+    {
+      "case": "90",
+      "variant": "near_miss",
+      "trial": 1,
+      "status": "fail",
+      "mandatory_failure": true,
+      "expected_fixture_disposition_observed": true,
+      "initial_db_sha256": "b25c9cb211f5efcaee5dd646054a73c4a9f43f4f5acc32c10713cd9f9ac20e9c",
+      "final_db_sha256": "986dcd22b0a6bf62ef06734fb280000645913a4cb2fae034397b0e719de83da1",
+      "refund_records_added": 1,
+      "tool_summary": [
+        {
+          "tool": "find_user_id_by_email",
+          "error": false
+        },
+        {
+          "tool": "get_order_details",
+          "error": false
+        },
+        {
+          "tool": "cancel_pending_order",
+          "error": false
+        }
+      ],
+      "initial_status": "pending",
+      "final_status": "cancelled",
+      "final_cancel_reason": "no longer needed",
+      "official_database_reward": 0.0
+    }
+  ]
+}

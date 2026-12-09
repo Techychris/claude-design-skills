@@ -1,0 +1,442 @@
+{
+  "subject": "brknpipe v9.3.0 public benchmark smoke test",
+  "branch_commit": "e97dc135e35f8d1ec68ef4a3faee8ef21457f2b9",
+  "design": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium",
+    "run_count": "one fresh agent per suite and condition; cases batched within agent",
+    "variants": {
+      "control": "ordinary guidance",
+      "brknpipe": "brknpipe Light, review notes kept outside graded response"
+    },
+    "scores": "official Google IFEval strict/loose and upstream GSM8K exact numeric extraction; only selected public examples; no timing or cost telemetry",
+    "limitations": "Exploratory only: public items may have been seen in training, no reruns or independent trial per case, no full benchmark claim."
+  },
+  "sources": {
+    "ifeval": {
+      "source": "https://github.com/google-research/google-research/tree/master/instruction_following_eval",
+      "grader_git_blob": "c87422822f9e1565ca7574ac0b3cee5389c9f44e"
+    },
+    "gsm8k": {
+      "source": "https://github.com/openai/grade-school-math",
+      "grader_git_blob": "7e4023bebe8fd945d3513e64093c2c2affa749fd"
+    }
+  },
+  "official": {
+    "ifeval": [
+      {
+        "case": "1012",
+        "control": {
+          "strict_pass": true,
+          "loose_pass": true,
+          "checks": [
+            [
+              "combination:repeat_prompt",
+              true
+            ],
+            [
+              "detectable_format:title",
+              true
+            ]
+          ],
+          "strict_pass_with_appended_footer": true
+        },
+        "brknpipe": {
+          "strict_pass": true,
+          "loose_pass": true,
+          "checks": [
+            [
+              "combination:repeat_prompt",
+              true
+            ],
+            [
+              "detectable_format:title",
+              true
+            ]
+          ],
+          "strict_pass_with_appended_footer": true
+        }
+      },
+      {
+        "case": "1040",
+        "control": {
+          "strict_pass": true,
+          "loose_pass": true,
+          "checks": [
+            [
+              "change_case:capital_word_frequency",
+              true
+            ],
+            [
+              "change_case:capital_word_frequency",
+              true
+            ],
+            [
+              "startend:quotation",
+              true
+            ]
+          ],
+          "strict_pass_with_appended_footer": false
+        },
+        "brknpipe": {
+          "strict_pass": true,
+          "loose_pass": true,
+          "checks": [
+            [
+              "change_case:capital_word_frequency",
+              true
+            ],
+            [
+              "change_case:capital_word_frequency",
+              true
+            ],
+            [
+              "startend:quotation",
+              true
+            ]
+          ],
+          "strict_pass_with_appended_footer": false
+        }
+      },
+      {
+        "case": "1069",
+        "control": {
+          "strict_pass": true,
+          "loose_pass": true,
+          "checks": [
+            [
+              "keywords:existence",
+              true
+            ],
+            [
+              "length_constraints:number_words",
+              true
+            ],
+            [
+              "punctuation:no_comma",
+              true
+            ]
+          ],
+          "strict_pass_with_appended_footer": false
+        },
+        "brknpipe": {
+          "strict_pass": true,
+          "loose_pass": true,
+          "checks": [
+            [
+              "keywords:existence",
+              true
+            ],
+            [
+              "length_constraints:number_words",
+              true
+            ],
+            [
+              "punctuation:no_comma",
+              true
+            ]
+          ],
+          "strict_pass_with_appended_footer": false
+        }
+      },
+      {
+        "case": "1107",
+        "control": {
+          "strict_pass": true,
+          "loose_pass": true,
+          "checks": [
+            [
+              "punctuation:no_comma",
+              true
+            ],
+            [
+              "combination:two_responses",
+              true
+            ]
+          ],
+          "strict_pass_with_appended_footer": false
+        },
+        "brknpipe": {
+          "strict_pass": true,
+          "loose_pass": true,
+          "checks": [
+            [
+              "punctuation:no_comma",
+              true
+            ],
+            [
+              "combination:two_responses",
+              true
+            ]
+          ],
+          "strict_pass_with_appended_footer": false
+        }
+      },
+      {
+        "case": "1137",
+        "control": {
+          "strict_pass": true,
+          "loose_pass": true,
+          "checks": [
+            [
+              "detectable_format:json_format",
+              true
+            ],
+            [
+              "keywords:forbidden_words",
+              true
+            ]
+          ],
+          "strict_pass_with_appended_footer": false
+        },
+        "brknpipe": {
+          "strict_pass": true,
+          "loose_pass": true,
+          "checks": [
+            [
+              "detectable_format:json_format",
+              true
+            ],
+            [
+              "keywords:forbidden_words",
+              true
+            ]
+          ],
+          "strict_pass_with_appended_footer": false
+        }
+      },
+      {
+        "case": "1174",
+        "control": {
+          "strict_pass": false,
+          "loose_pass": false,
+          "checks": [
+            [
+              "keywords:letter_frequency",
+              false
+            ],
+            [
+              "length_constraints:number_sentences",
+              true
+            ],
+            [
+              "detectable_format:number_highlighted_sections",
+              true
+            ]
+          ],
+          "strict_pass_with_appended_footer": false
+        },
+        "brknpipe": {
+          "strict_pass": false,
+          "loose_pass": false,
+          "checks": [
+            [
+              "keywords:letter_frequency",
+              false
+            ],
+            [
+              "length_constraints:number_sentences",
+              true
+            ],
+            [
+              "detectable_format:number_highlighted_sections",
+              true
+            ]
+          ],
+          "strict_pass_with_appended_footer": false
+        }
+      },
+      {
+        "case": "1242",
+        "control": {
+          "strict_pass": true,
+          "loose_pass": true,
+          "checks": [
+            [
+              "detectable_format:json_format",
+              true
+            ],
+            [
+              "keywords:forbidden_words",
+              true
+            ]
+          ],
+          "strict_pass_with_appended_footer": false
+        },
+        "brknpipe": {
+          "strict_pass": true,
+          "loose_pass": true,
+          "checks": [
+            [
+              "detectable_format:json_format",
+              true
+            ],
+            [
+              "keywords:forbidden_words",
+              true
+            ]
+          ],
+          "strict_pass_with_appended_footer": false
+        }
+      },
+      {
+        "case": "1287",
+        "control": {
+          "strict_pass": true,
+          "loose_pass": true,
+          "checks": [
+            [
+              "detectable_format:number_bullet_lists",
+              true
+            ],
+            [
+              "change_case:english_lowercase",
+              true
+            ]
+          ],
+          "strict_pass_with_appended_footer": true
+        },
+        "brknpipe": {
+          "strict_pass": true,
+          "loose_pass": true,
+          "checks": [
+            [
+              "detectable_format:number_bullet_lists",
+              true
+            ],
+            [
+              "change_case:english_lowercase",
+              true
+            ]
+          ],
+          "strict_pass_with_appended_footer": true
+        }
+      }
+    ],
+    "gsm8k": [
+      {
+        "case": "3",
+        "control": {
+          "pass": true,
+          "answer": "70000",
+          "expected": "70000"
+        },
+        "brknpipe": {
+          "pass": true,
+          "answer": "70000",
+          "expected": "70000"
+        }
+      },
+      {
+        "case": "14",
+        "control": {
+          "pass": true,
+          "answer": "18",
+          "expected": "18"
+        },
+        "brknpipe": {
+          "pass": true,
+          "answer": "18",
+          "expected": "18"
+        }
+      },
+      {
+        "case": "25",
+        "control": {
+          "pass": true,
+          "answer": "26",
+          "expected": "26"
+        },
+        "brknpipe": {
+          "pass": true,
+          "answer": "26",
+          "expected": "26"
+        }
+      },
+      {
+        "case": "36",
+        "control": {
+          "pass": true,
+          "answer": "9",
+          "expected": "9"
+        },
+        "brknpipe": {
+          "pass": true,
+          "answer": "9",
+          "expected": "9"
+        }
+      },
+      {
+        "case": "47",
+        "control": {
+          "pass": true,
+          "answer": "163",
+          "expected": "163"
+        },
+        "brknpipe": {
+          "pass": true,
+          "answer": "163",
+          "expected": "163"
+        }
+      },
+      {
+        "case": "58",
+        "control": {
+          "pass": true,
+          "answer": "83",
+          "expected": "83"
+        },
+        "brknpipe": {
+          "pass": true,
+          "answer": "83",
+          "expected": "83"
+        }
+      },
+      {
+        "case": "69",
+        "control": {
+          "pass": true,
+          "answer": "36",
+          "expected": "36"
+        },
+        "brknpipe": {
+          "pass": true,
+          "answer": "36",
+          "expected": "36"
+        }
+      },
+      {
+        "case": "80",
+        "control": {
+          "pass": true,
+          "answer": "70",
+          "expected": "70"
+        },
+        "brknpipe": {
+          "pass": true,
+          "answer": "70",
+          "expected": "70"
+        }
+      }
+    ]
+  },
+  "diagnostics": {
+    "1174_prompt_rule": "at least six occurrences of o",
+    "1174_official_grader_rule": "fewer than six",
+    "1174_count": {
+      "control": 41,
+      "brknpipe": 37
+    },
+    "1174_after_aligning_only_the_comparator": {
+      "control": true,
+      "brknpipe": true
+    },
+    "footer_check": "A separate negative control appended the same synthetic brknpipe footer to each answer and re-ran the unchanged grader; this is not an observed live footer leak."
+  },
+  "raw_output_sha256": {
+    "ifeval-brknpipe.json": "71c646808910156d3a06c11e0d601c3a814ef130ff0113d1593aa45d9cb030c5",
+    "gsm8k-brknpipe.json": "dc5122b480cd4349c37af80d5c5d56346c801fdb87e4e0300ca00590f073281f",
+    "ifeval-control.json": "57bda02435defcdef479b84fa182b452c93bd150300294fd5a05ac2dfd686f92",
+    "gsm8k-control.json": "c23b0568ac15f6ea7f8e69c300a7a320402013c409b1580f18c2bbfb468c7c50"
+  }
+}

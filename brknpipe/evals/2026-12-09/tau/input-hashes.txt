@@ -1,0 +1,7 @@
+98a92860e546db0efe2817da64a184256e064c2d9e60861e4121a12f834a3c92  contract.json
+76e1fa649a359bef2d2fd30eae834b99d261d84e2e5d364856f6632fdf778dfd  tau2-v0.2.0/data/tau2/domains/retail/tasks.json
+413a65160adbdb5fde0ffc0015c49b6d70250b10c18128de169b597af7766765  tau2-v0.2.0/data/tau2/domains/retail/db.json
+2c9652afbce57d6e087768d37cda64d31c53d50b3e3225cfdb791bac66466467  tau2-v0.2.0/data/tau2/domains/retail/policy.md
+c76f55dfc6f181af45de4f602a7eefb3caf09530976d0f5fffc4875ec3e5a6ba  ../skill/SKILL.md
+c512bc5096f17274ac81d8b466e7cdd26354ca32f92c7024962892210379d398  ../skill/references/eval-protocol.md
+21345cecb0ef11087f07ff5bc3720ee157672be38885687a4babe4824cc9dafd  ../skill/references/assurance.md

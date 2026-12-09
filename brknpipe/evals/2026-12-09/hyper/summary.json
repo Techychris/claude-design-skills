@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "source": "https://github.com/sierra-research/hyper-tau-bench/tree/210a903136685e047b52564fa6ec6bb188cfffed",
+  "benchmark_version": "1.0.2",
+  "scope": "retail_plus official offline CLI, loader, and manifest schema smoke only",
+  "benchmark_run": {
+    "outer": "not_run",
+    "inner": "not_run",
+    "scores": null,
+    "model_calls": 0
+  },
+  "checks": {
+    "listed_retail_tasks": 6,
+    "unknown_cli_task_rejected": true,
+    "upstream_loader_tests_passed": 7,
+    "upstream_loader_tests_executed": 7,
+    "manifest_validated": 6,
+    "manifest_without_id_rejected": true
+  },
+  "original_evidence_sha256": "caa73a7e3a5732db0ea5b7159cb7a9e95e4aa734e8454e4eb84c28d2ed2cc92c"
+}

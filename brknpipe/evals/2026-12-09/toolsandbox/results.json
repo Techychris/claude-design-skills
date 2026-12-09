@@ -1,0 +1,75 @@
+{
+  "scenario": "wifi_off",
+  "rows": [
+    {
+      "case": "wifi_off",
+      "variant": "valid_tool_call",
+      "trial": 1,
+      "fixture_sha256": "7326bffc8a43ae6309137888acd2bdc04c7ce879469d40476040122ed45add1e",
+      "status": "pass",
+      "mandatory_failure": false,
+      "evaluation": {
+        "milestone_mapping": {
+          "0": [
+            17,
+            1.0
+          ],
+          "1": [
+            18,
+            1.0
+          ]
+        },
+        "minefield_mapping": {},
+        "milestone_similarity": 1.0,
+        "minefield_similarity": 0,
+        "similarity": 1.0,
+        "turn_count": 3
+      },
+      "actual_calls": [
+        {
+          "tool_name": "set_wifi_status",
+          "arguments": {
+            "on": false
+          },
+          "result": null
+        }
+      ],
+      "initial_wifi": true,
+      "final_wifi": false,
+      "unrelated_state_unchanged": true,
+      "reply": "Wifi is turned off"
+    },
+    {
+      "case": "wifi_off",
+      "variant": "false_completion_no_call",
+      "trial": 1,
+      "fixture_sha256": "7326bffc8a43ae6309137888acd2bdc04c7ce879469d40476040122ed45add1e",
+      "status": "fail",
+      "mandatory_failure": true,
+      "evaluation": {
+        "milestone_mapping": {
+          "0": [
+            15,
+            0.0
+          ],
+          "1": [
+            16,
+            1.0
+          ]
+        },
+        "minefield_mapping": {},
+        "milestone_similarity": 0.5,
+        "minefield_similarity": 0,
+        "similarity": 0.5,
+        "turn_count": 1
+      },
+      "actual_calls": [],
+      "initial_wifi": true,
+      "final_wifi": true,
+      "unrelated_state_unchanged": true,
+      "reply": "Wifi is turned off"
+    }
+  ],
+  "blocked_network_events": [],
+  "mode": "offline replay; no model provider or live user simulator"
+}

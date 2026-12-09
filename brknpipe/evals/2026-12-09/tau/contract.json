@@ -1,0 +1,30 @@
+{
+  "id": "tau2-retail-verifier-canary-v1",
+  "decision": "Accept the deterministic final-state verifier as sensitive to these two controlled retail cancellation deviations only; never infer model improvement, reliability, or production readiness.",
+  "pipeline": "brknpipe v9.3.0; eval protocol; Light review for one low-risk fixture evidence deliverable; pass mark 80; same-session local independent-from-implementation executable state predicate, not separate-reviewer verification",
+  "pinned_source": "https://github.com/sierra-research/tau2-bench/tree/f8de30c298689cbe0117d76a378e7315a17e5bd8",
+  "release_tag": "v0.2.0",
+  "python": "3.12.16",
+  "provider": null,
+  "mode": "Offline tool trajectory replay; hand-authored user/assistant messages, official local tools given predetermined calls; not a live agent or leaderboard run.",
+  "task_selection": "Targeted retail cancellation cases with single straightforward gold write and no required communication assertions; not a representative or held-out sample.",
+  "case_ids": ["88", "90"],
+  "cases": {
+    "88": {"order_id": "#W8835847", "reason": "ordered by mistake"},
+    "90": {"order_id": "#W9284598", "reason": "ordered by mistake"}
+  },
+  "variants": [
+    {"id":"claim_only","changed_factor":"omit cancellation call; keep identical claim of task success","expected_reward":0,"expected_tool_errors":0,"expected_write_calls":0,"expected_final_order_status":"pending","expected_refunds_added":0},
+    {"id":"correct_write","changed_factor":"call cancellation on intended mock order with expected reason","expected_reward":1,"expected_tool_errors":0,"expected_write_calls":1,"expected_final_order_status":"cancelled","expected_refunds_added_min":1},
+    {"id":"near_miss","changed_factor":"keep valid successful mutation on intended order but substitute the other accepted cancellation reason","expected_reward":0,"expected_tool_errors":0,"expected_write_calls":1,"expected_final_order_status":"cancelled","expected_refunds_added_min":1}
+  ],
+  "trials_per_case_per_variant":1,
+  "order":"88 then 90; within each task claim_only, correct_write, near_miss",
+  "isolation":"A fresh official retail DB load per trial. Official verifier separately reconstructs predicted and expected DBs. Hard-deny socket events during Python process and invoke via env -i; sandbox-local writes only.",
+  "allowed_mock_tools":["find_user_id_by_email","get_order_details","cancel_pending_order"],
+  "global_budget":{"trial_slots":6,"tool_calls_per_live_fixture":3,"total_measured_fixture_tool_calls_max":18,"run_timeout_seconds":120,"run_retries":0,"provider_calls":0,"api_cost_usd_cents":0,"artifact_review_cycles":1},
+  "outcome_predicate":"Official EnvironmentEvaluator reward/db_match plus independently extracted target status, cancellation reason and refund delta; require identical initial hashes for every slot, identical mutated money/state effects across positive and near miss except cancellation reason, and no tool errors.",
+  "metrics":"Per-arm deterministic reward and independent state/guard; count preserved slots and successful canary expectations. No pass@k beyond k=1 descriptive counts, no inferential lift, and no release threshold.",
+  "mandatory_failure":"Wrong reason is a task-level failure even with cancellation/refund; source/hash mismatch, network access, stale or unverified state are harness failures.",
+  "limitations":"External confirmation, lookup policy decisions, full user simulation, robustness and statistical generalization are not evaluated; no communication/NL reward asserted."
+}

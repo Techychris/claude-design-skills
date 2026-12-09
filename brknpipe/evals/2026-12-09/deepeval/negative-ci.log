@@ -1,0 +1,8 @@
+            else:
+>               raise AssertionError(f"{subject}: {failed_metrics_str} failed.")
+E               AssertionError: Metrics: Mandatory evidence gate (score: 0.0, threshold: 1.0, strict: True, error: None, reason: duplicate IDs) failed.
+
+.venv/lib/python3.12/site-packages/deepeval/evaluate/evaluate.py:218: AssertionError
+=========================== short test summary info ============================
+FAILED negative_ci_check.py::test_duplicate_write_really_fails_ci - Assertion...
+1 failed in 0.11s

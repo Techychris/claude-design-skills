@@ -1,0 +1,5 @@
+cli_list_exit=0
+cli_negative_exit=1
+pytest_exit=0
+active_retail_cli_rows=6
+negative_cli_not_found_verified=true

@@ -1,0 +1,12 @@
+{
+  "contract.json": "20ffffaee69f97a9849a2a5929302d4e73d4f37c0b4792d62560dd5e8ebb2aa7",
+  "ledger_gates.py": "ff7560c07f6549275ff0b55f5d48ed05977c4aca96b6574f231b60fc209acc35",
+  "brief_gates.py": "b5075fc30e49a420ebff9775580bcbd4d5682b5d98ad905f67b98a0a50c5b569",
+  "../skill/SKILL.md": "c76f55dfc6f181af45de4f602a7eefb3caf09530976d0f5fffc4875ec3e5a6ba",
+  "../skill/references/assurance.md": "21345cecb0ef11087f07ff5bc3720ee157672be38885687a4babe4824cc9dafd",
+  "../skill/references/eval-protocol.md": "c512bc5096f17274ac81d8b466e7cdd26354ca32f92c7024962892210379d398",
+  "debit_totals.py": "369eeae953bdf90fa85af4ae721600adc6ec8023f2598e9b42106251519d8b3d",
+  "debit_totals_bad.py": "3abf7817e1d610691c2842cbb03cd622def1111275ae22fd5260974208c764c6",
+  "service_summary.json": "f60941e425592f07a4f41a7dc51bd13001bd6d5dc59d8b92f6c66394bda30cc1",
+  "service_summary_bad.json": "adaec24f2066140731dea4b5fcd1ab0bb86f5050349e57a6ebbf417cd75e45e3"
+}
