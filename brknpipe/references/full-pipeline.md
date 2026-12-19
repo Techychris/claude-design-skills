@@ -14,15 +14,15 @@ Read this only in Full mode. The review barrier, stopping rules, token rules, an
 
 **Hard gates beyond tests:**
 - *Grounding:* a claim tagged verified needs a real lookup trail, or the gate fails. If a second try can't satisfy it, downgrade the claim to estimated or assumed and disclose that.
-- *Precision:* flag vague terms ("roughly", "should be safe") where an exact figure is knowable.
+- *Precision:* every figure that is knowable is stated exactly. "Roughly 20" and "should be safe" fail this check.
 
 ## 2. Rubric
 
 - Write a subtask rubric and a project rubric, each with 3–5 criteria whose weights sum to 100.
-- Give each criterion 2–4 yes/no checks that name observable properties: "every claim has a source", not "well-sourced".
-- Take checks from the user's stated requirements, word for word where possible.
+- Give each criterion 2–4 yes/no checks that name observable properties: "every claim has a source", not "well-sourced". Word and judge them as the review barrier in SKILL.md says: positive requirements, reasoning before each verdict.
+- Take checks from the user's stated requirements, word for word where possible. Restate a requirement phrased as a negation in its positive form.
 - Assign each scored size or mechanism check to a named criterion before work. Mark any unweighted observation diagnostic.
-- For docs and analysis, add a mechanism check: does the core causal claim give the reason behind the symptom, or stop at the symptom? (This is a heuristic, not tested.)
+- For docs and analysis, add a mechanism check: does the core causal claim give the reason behind the symptom? (This is a heuristic, not tested.)
 - **Score** = Σ (criterion weight × share of its checks passed). For rubric scores within 5 points of a pass mark of 85+, score once more independently within the same cycle and keep the lower result. This planned borderline re-score (not empirical calibration) is the only repeat scoring of unchanged work. A rubric passes when its unrounded score meets the pass mark and all mandatory checks pass and have current evidence. Independent tests use their own verdict.
 - If memory holds a rubric that passed for this task type, reuse and refine it.
 
