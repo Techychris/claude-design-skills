@@ -2,7 +2,7 @@
 
 Each line gives the rule and the source behind it. Read this before weakening a rule.
 
-**How these were checked:** each source was looked up on 2026-11-20 through its arXiv, proceedings, or docs page, at the level of the abstract and summary, not the full text. Papers marked *preprint* hadn't been peer-reviewed. Figures are as reported by the authors.
+**How these were checked:** each source was looked up on 2026-11-20 (the three sources added in v9.3.0 on 2026-12-19) through its arXiv, proceedings, or docs page, at the level of the abstract and summary, not the full text. Papers marked *preprint* hadn't been peer-reviewed. Figures are as reported by the authors.
 
 ## Outside checks first; early exit
 
@@ -26,6 +26,9 @@ Each line gives the rule and the source behind it. Read this before weakening a 
 
 - Breaking an evaluation into yes/no questions improves agreement between evaluator models and lowers variance. [CheckEval, 2403.18771](https://arxiv.org/abs/2403.18771)
 - Rubrics grounded in requirements and written as checklists work as reliable reward signals. [Gunjal et al., Rubrics as Rewards, 2507.17746](https://arxiv.org/abs/2507.17746)
+- Judges disagree most on negated, conditional and exception rubric items: odds ratio 5.6 against affirmative items, in Korean support dialogues. This is why checks are worded as positive requirements. *Preprint.* [Han & Kim, 2611.04091](https://arxiv.org/abs/2611.04091)
+- Asking a reviewer to reason before it commits to a verdict sharply cut false rejections for weaker reviewers, and where the reasoning appears mattered more than the instruction to reason. Sampling and majority voting didn't help. Measured on hardware (Verilog) review. *Preprint, one author.* [Mahmud, RTLReviewBench, 2611.21678](https://arxiv.org/abs/2611.21678)
+- Explicit reasoning improved judge accuracy, and rubric-level judging beat checklist-level. *Preprint.* [RubricEval, 2603.25133](https://arxiv.org/abs/2603.25133)
 - Pairwise judge preferences can vary across repeated trials. The 85+ and ±5-point re-score settings are local policy, without a validated cutoff here. *Preprint.* [Yagubyan, 2606.13685](https://arxiv.org/abs/2606.13685)
 
 ## One review pass; stopping rules
@@ -52,6 +55,8 @@ Each line gives the rule and the source behind it. Read this before weakening a 
 - Anthropic's guidance is to keep the SKILL.md body under 500 lines and move detail into reference files that load only when needed. [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
 
 ## Not evidence-based yet
+
+The v9.3.0 wording and reasoning-first rules come from other settings (Korean support dialogues, Verilog review) and haven't been tested on brknpipe runs.
 
 These are heuristics from this project, not from the literature: the grounding and precision gates, the mechanism check for docs, the cross-check, and the reviewer roles. Also the independent-tests review for high-stakes code: in this project's 2026-11-21 benchmark, rubric reviewers found nothing in 4 runs, while a reviewer that built its own reference version from the spec and compared 200,000 generated invoices was the strongest check seen. That's one task, so treat it as a lead, not a result. Test them before relying on them at high stakes.
 

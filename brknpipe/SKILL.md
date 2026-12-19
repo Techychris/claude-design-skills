@@ -3,7 +3,7 @@ name: brknpipe
 description: "Self-review pipeline for work that has to be right. Plans the work, runs mechanical checks (tests, builds, schemas) first, tries to break code with targeted tests, then has a reviewer that sees only the artifact and the spec check it (independent tests for high-stakes code, yes/no checks otherwise), and applies the findings. Light by default, including high-stakes single deliverables. Full for multiple subtasks, integration risk, or explicit selection. Triggers: \"use the pipeline\", \"brknpipe\", \"self-review\", \"pipeline mode\", or complex multi-part deliverables where the user asks for a reviewed, high-stakes result."
 ---
 
-# brknpipe v9.2.0
+# brknpipe v9.3.0
 
 A review method. A person, model, or mix can fill each role. Context-separated review requires a fresh context; this alone is not statistical or cross-family independence. Same-session review limits what is re-presented but retains prior context.
 
@@ -38,6 +38,8 @@ Honor an explicit mode first. Otherwise use Full for two or more genuine subtask
 
 - For checklist review, provide the artifact, spec, checks, and pass mark. For independent code tests, provide the spec, public interface and execution target, and withhold implementation source. Pass only the allowed fields in a fresh context when independence is required. Exclude plans, earlier drafts, authorship, reasoning, and conversation history.
 - Never say or imply who wrote the artifact.
+- Word each check as a plain requirement that a yes meets: "every figure has a unit", not "no figure lacks a unit". Rewrite a check that hinges on "not", "unless", "except" or "if" as the positive requirement it protects; split a check that covers two cases into two checks.
+- Reason before each verdict. Take the checks one at a time: write the evidence and reasoning for a check, then its yes or no, then move to the next check. A verdict written before its reasoning is redone. The reasoning stays in scratch; the output rules below are unchanged.
 - Each failed check gets one localized note and a concrete change. Include the observable evidence that makes the check fail. Write nothing for passed checks. A finding with no location is dropped.
 - The reviewer adopts the matching senior specialist role (for example, staff backend engineer, senior counsel). A role doesn't add expertise the reviewer lacks; mark the review low-confidence instead.
 
