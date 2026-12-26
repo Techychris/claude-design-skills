@@ -51,6 +51,17 @@ Once someone has picked a pattern — especially patterns 4–6 — the next arc
 
 **The skip-it rule, and the one to emphasize most:** if a loop can already do the job, adding a graph just adds cost. Graph = nodes + edges + shared state, nothing more mystical than that — but every extra node is an extra thing that can fail, needs its own prompt, and adds coordination overhead. Reach for a graph only when you need genuine specialization, true parallelism, or conditional routing that a single loop can't express cleanly.
 
+**Test the split before making it.** More agents help when subtasks are independent and hurt when each step depends on the last. Google's test of 180 setups reported 39–70% worse results on sequential tasks and 81% better on a finance task that split cleanly ([Google Research](https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/), its own results). A preprint that turned subagents on in one harness (Codex) measured 3.0× the cost on one benchmark with no detectable gain in success ([arXiv 2612.05657](https://arxiv.org/abs/2612.05657)).
+
+## Before the agent can act on anything
+
+Raise these as soon as the design can write, send, buy or delete:
+
+- **Limits live in code.** Caps on amount and volume, a dry-run mode and protection against writing twice are enforced by the program, not asked for in the prompt ([a practitioner's 30-check list](https://x.com/thmslj/status/2131907047390409112)).
+- **Gate by how hard the act is to undo and who it reaches.** This is a rule of thumb, not a tested result.
+- **Don't count on the approval click.** In Anthropic's study of its own product, paid testers caught 13.6% of swapped dangerous commands at a permission prompt and its automatic check caught 89% ([Anthropic](https://claude.com/resources/articles/auto-mode-default-in-claude-code), self-reported). Keep prompts rare and specific, and block what must never happen.
+- **Check an LLM grader against your own labels** before trusting its score. In one study of summary judging, agreement with people was low to moderate, kappa 0.29–0.52 ([arXiv 2611.37292](https://arxiv.org/abs/2611.37292)).
+
 ## Building methodology (use this to structure a hands-on build session)
 
 Walk through these steps together, letting the person do the work with guidance rather than doing it for them:

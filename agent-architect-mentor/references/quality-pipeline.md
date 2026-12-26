@@ -16,6 +16,7 @@ When the deliverable under review is an agent architecture, prompt, or implement
 - Agent terminates — no unbounded loop; a max-iteration or stop condition is defined and reachable.
 - Tool/function calls are declared with correct schemas and actually invoked in a dry run or trace, not just described.
 - Error paths are handled — a failed tool call or malformed input doesn't crash the run or silently proceed with bad state.
+- Actions that write, send, spend or delete have their limits enforced in code, and can be run dry.
 - For multi-node (graph) designs: every edge has a defined trigger condition; no orphan nodes; shared state schema is consistent across nodes.
 
 **Additional review checks to consider (Light mode: as yes/no checks; Full mode: as rubric criteria):**
