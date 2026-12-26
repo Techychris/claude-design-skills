@@ -51,6 +51,17 @@ Once someone has picked a pattern — especially patterns 4–6 — the next arc
 
 **The skip-it rule, and the one to emphasize most:** if a loop can already do the job, adding a graph just adds cost. Graph = nodes + edges + shared state, nothing more mystical than that — but every extra node is an extra thing that can fail, needs its own prompt, and adds coordination overhead. Reach for a graph only when you need genuine specialization, true parallelism, or conditional routing that a single loop can't express cleanly.
 
+**Test the split before making it.** In Google's own test of 180 setups, more agents helped when subtasks were independent and hurt when each step depended on the last: it reported every multi-agent setup doing 39–70% worse on a sequential planning benchmark, and a centrally coordinated team doing 81% better on a finance task that split cleanly ([Google Research](https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/)). A preprint that turned subagents on in one harness (Codex) measured, for one model on one benchmark, 3.0× the cost with no detectable gain in success ([arXiv 2612.05657](https://arxiv.org/abs/2612.05657)).
+
+## Before the agent can act on anything
+
+Raise these as soon as the design can write, send, buy or delete:
+
+- **Limits live in code.** Enforce caps on amount and volume in the program, not the prompt, and give the agent a dry-run mode and protection against writing twice (from [a vendor's 30-check list](https://x.com/thmslj/status/2131907047390409112), which shows no results).
+- **Gate by how hard the act is to undo and who it reaches.** This is a rule of thumb, not a tested result.
+- **Don't count on the approval click.** In Anthropic's study of its own product, paid testers caught 13.6% of swapped dangerous commands at a permission prompt and its automatic check caught 89% ([Anthropic](https://claude.com/resources/articles/auto-mode-default-in-claude-code), self-reported). Keep prompts rare and specific, and block what must never happen.
+- **Check an LLM grader against your own labels** before trusting its score. In one study of summary judging, four LLM judges agreed with each other only fairly to moderately (kappa 0.29–0.52); it used no human labels, so agreement with people went untested ([arXiv 2611.37292](https://arxiv.org/abs/2611.37292)).
+
 ## Building methodology (use this to structure a hands-on build session)
 
 Walk through these steps together, letting the person do the work with guidance rather than doing it for them:
