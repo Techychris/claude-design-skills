@@ -33,7 +33,7 @@ Surface: **page** (read and scrolled: landing, marketing, portfolio, event, org 
 | G1 Direction | Name-removed test passes; the person confirms, or a skip rule applies | Direction block | 2 exploration rounds | Take the strongest option, mark it an assumption in the report |
 | G2 Plan review | Each place a similar prompt would land the same is revised; `.design/decisions.md` written | decisions.md | 1 revision | Proceed; list the remaining defaults in the report |
 | G3 Component | `gate.js --only <name>` passes at 1440 and 390, and the component follows decisions.md or logs an exception | One gate-log line | 2 fix attempts per check | Log it as an open issue with its cause; continue only if nothing else depends on it |
-| G4 Page | Full `gate.js` run passes; the four tests and the judgment checklist pass | Gate totals, desktop and phone screenshots | 3 render rounds | Report what still fails |
+| G4 Page | Full `gate.js` run passes; the six tests and the judgment checklist pass (in Polish, task and change findings are reported, not failed) | Gate totals, desktop and phone screenshots | 3 render rounds | Report what still fails |
 | G5 Report | Every field of the report template filled or marked none | The report | — | — |
 | R1 Findings (Review) | Each finding has a criterion, location, severity and concrete fix | Findings list | — | Drop findings without evidence |
 
@@ -54,7 +54,7 @@ Build runs G1–G5. Polish runs G1, then G4 and G5: its passes cut across the wh
 Answer before any visual decision; keep it a compact brief.
 
 - **Who is this human?** The actual person: where they are, what they did five minutes ago, what they'll do next.
-- **What must they accomplish?** The verb: grade these submissions, find the broken deployment. It decides what leads, what follows, what hides.
+- **What must they accomplish?** The verb: grade these submissions, find the broken deployment. It decides what leads, what follows, what hides. Write each role's top three tasks (who, what they came to do, how often). On a page the visitor's tasks are usually: understand what this is and for whom, judge whether it fits (proof, price, details), take the next step. If a brief already fixes sections, views or flows, check them against these tasks and flag any conflict at G1, even in an unattended run (state it in the report).
 - **What should it feel like?** Words that mean something: warm like a notebook, cold like a terminal, dense like a trading floor. "Clean and modern" means nothing.
 
 If the brief doesn't name the subject, propose a concrete subject, audience and primary job and confirm; if context allows a responsible assumption, state it in one line and proceed. Intent is systemic: if the feel is warm, surfaces, text, borders, accents and type are all warm. "It's common" or "it works" is not a reason.
@@ -181,7 +181,7 @@ Outlines, borders, numbering, eyebrows and dividers encode information. `01 / 02
 - One dominant image beats six small ones; usually one visual, in the hero. No blobs, orbs, nebulas, floating cubes, glowing grids, brains, robots or holograms.
 - Order of preference: the project's own pictures; generated, if an image tool exists; drawn in code from the subject; type and color alone. Never a placeholder icon or abstract shape. App screens rarely need generated images.
 - Image prompt: write the subject as one plain sentence, then subject; simple setting; light and palette (name the page background); one style; composition with calm space for text; exclusions (no text, letters, logos, UI, watermark); aspect at twice display size. Add texture in code, not in the prompt.
-- Before any paid generation, show prompt, model and size and ask. Run once, judge, change the prompt instead of rerolling.
+- Before any paid generation, tell the person the prompt, model and size and ask first. Run once, judge, change the prompt instead of rerolling.
 - A cropped, working interface fragment is the strongest picture a software page has; build it with `design-demo`.
 - WebP or AVIF at 2x, edges matched to the page color, nothing over a headline.
 
@@ -189,13 +189,13 @@ Outlines, borders, numbering, eyebrows and dividers encode information. `01 / 02
 
 Motion is felt, not watched. (Demo storytelling motion follows `design-demo` instead.)
 
-- Repeated many-times-a-day actions get none; occasional surfaces (menus, modals, toasts) get standard motion; ambient motion never.
+- Repeated many-times-a-day actions get none; occasional surfaces (menus, modals, toasts) get standard motion; ambient motion never, apart from the parallax exception below.
 - On load, at most one orchestrated moment: a short fade with a 6–12px rise, staggered 40–60ms over at most six items.
 - Easing (gated, exactly these): entering and interactive `cubic-bezier(0.22, 1, 0.36, 1)` or `cubic-bezier(0.23, 1, 0.32, 1)`, one per project; across the screen `cubic-bezier(0.77, 0, 0.175, 1)`; drawers and sheets `cubic-bezier(0.32, 0.72, 0, 1)`; constant motion `linear`. Keyword easings fail; never `ease-in`.
 - Durations (gated range 100–500ms): hover 100–150; press 100–160; tooltips 125–200; menus 150–250; card, list and modal entrances 200–300; drawers and sheets 300–500; up to 500 only for the one on-load moment.
 - Press feedback `scale(0.97)` on `:active`. Nothing appears from `scale(0)`: start at 0.95 and opacity 0. Popovers scale from their trigger, modals from center.
 - Transition only named properties (gated): color, background, border, opacity, transform. Never `transition: all`, width, height, top, left or margins.
-- No pulse, ping, shimmer, breathing glows, floating, parallax, bouncy springs or `hover:scale` on cards. Respect `prefers-reduced-motion`: keep opacity and color, drop travel.
+- No pulse, ping, shimmer, breathing glows, floating, bouncy springs or `hover:scale` on cards. No parallax either. The one exception is parallax on marketing, hero and storytelling pages, never a work UI: CSS scroll-driven (`animation-timeline`) behind `@supports`, never a JS scroll listener, and off entirely under reduced motion (`web-motion` §6.1 has the recipe when it is available). Respect `prefers-reduced-motion`: keep opacity and color, drop travel.
 
 ---
 
@@ -317,7 +317,7 @@ import re, sys
 for name, code in re.findall(r"`{3}js\n// file: (\S+)\n(.*?)`{3}", open(sys.argv[1]).read(), re.S):
     open(".design/" + name, "w").write("// file: " + name + "\n" + code); print("wrote .design/" + name)
 PY
-node -e "require('playwright')" 2>/dev/null || (npm i -D playwright && npx playwright install chromium)  # skip the install when Playwright already resolves
+node -e "require('playwright')" 2>/dev/null || (npm i -D playwright@1.65.1 && npx playwright@1.65.1 install chromium)  # skip the install when Playwright already resolves
 ```
 
 ```bash
@@ -490,6 +490,8 @@ Render and look, at most three rounds: screenshot desktop and phone, critique, f
 
 - **Swap test:** swap your typeface for the usual one and your layout for a template; where nothing would change, you defaulted. Swap in another product's name; if the screen still fits, push copy, visual and signature harder.
 - **Squint test:** blurred, hierarchy still reads and nothing jumps out.
+- **Task test:** walk each role's most frequent task from a cold start at 390px and write down the screens, scrolls and clicks it takes. *App screen:* the most frequent task starts on the first screen, above the fold, with its action visible (not just its status); one task lives in one place, not in a view and again behind a filter. *Page:* the first screen at 390px says what it is, for whom, and shows the primary call to action without scrolling; price or how to get it is one click or one scroll away when the product has one; one primary call to action, repeated, never competing ones. *Both:* no navigation item, link or button leads a role to a dead end ("Only editors can...", "Coming soon", an empty anchor); hide it for that role or remove it.
+- **Change test:** every action that changes something (publish, approve, delete, send, sign up, buy, book) says what will happen before it happens and confirms after. *App screen:* shared-state changes show what will change (title, version, who is affected) and ask once; nothing irreversible sits as a one-click button in a table row; one clear save path per state, and a save that changes something people already signed or approved says so beside the button. *Page:* forms state what happens after submit, validate next to the field, and confirm success on the page; consent boxes start unchecked; no confirmshaming, hidden costs or pre-selected add-ons (dark patterns, Gray et al. 2018, https://doi.org/10.1145/3173574.3174108). *In Polish,* report what either test finds; change features, content or order only if asked.
 - **Signature test:** point to the places the signature appears.
 - **Token test:** read the CSS variables aloud; they belong to this product (`--ink`, `--parchment`), not a template (`--gray-700`).
 
@@ -502,7 +504,7 @@ Judgment checklist (what the gate can't measure):
 - [ ] Copy: no exclamation marks, greeting headlines, hype words or unverified claims
 - [ ] Every state present: active, disabled, loading, error (hover, focus, empty are gated)
 - [ ] First screen composed as a whole; no dead band; a real visual or product preview
-- [ ] Reduced motion respected; no bouncy or ambient motion
+- [ ] Reduced motion respected; no bouncy or ambient motion (parallax only on marketing, hero and storytelling pages)
 - [ ] Tab order follows reading order; existing flows still work
 - [ ] SVG labels the gate skipped are legible in the screenshot
 
@@ -521,6 +523,7 @@ Image prompts written: [or none]
 Sample content to confirm: [or none]
 Unverified claims found: [or none]
 Brand conflicts: [rule, spec, one-line change; or none]
+Task and change findings, brief conflicts: [or none]
 Review only: findings by severity, then the top three changes
 ```
 

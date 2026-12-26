@@ -45,7 +45,7 @@ It never deletes a folder. Skills you removed from your account are listed so yo
 
 These two are the Anthropic design skill rebuilt as a gated workflow.
 
-- **Smaller load.** Demo mode is its own skill, so Build, Polish and Review runs load 33% less text.
+- **Smaller load.** Demo mode is its own skill, so Build, Polish and Review runs load about a third less text.
 - **Gate register.** Every gate has a pass condition, the evidence it leaves, a retry cap and an on-fail action. Runs with nobody watching proceed on stated assumptions instead of stalling.
 - **Faster gate script.** `gate.js --only <name>` checks one component in 1 to 5 seconds instead of re-checking the whole page (about 20 seconds) after every change.
 - **Fewer false failures.** Native selects, roving-tabindex tab lists and containers around a broken child no longer fail. Inline color literals are now caught, and SVG labels the script can't measure are counted and reported.
@@ -62,7 +62,7 @@ import re, sys
 for name, code in re.findall(r"`{3}js\n// file: (\S+)\n(.*?)`{3}", open(sys.argv[1]).read(), re.S):
     open(".design/" + name, "w").write("// file: " + name + "\n" + code); print("wrote .design/" + name)
 PY
-node -e "require('playwright')" 2>/dev/null || (npm i -D playwright && npx playwright install chromium)
+node -e "require('playwright')" 2>/dev/null || (npm i -D playwright@1.65.1 && npx playwright@1.65.1 install chromium)
 node .design/gate.js page.html --only "<data-name>"   # one component
 node .design/gate.js page.html                          # the whole page
 ```
