@@ -44,7 +44,7 @@ If `.design/system.md` (or a legacy `.interface-design/system.md`) exists in the
 Answer these before any visual decision. Keep it a compact working brief.
 
 - **Who is this human?** The actual person, not "users". Where are they, what did they do five minutes ago, what will they do next?
-- **What must they accomplish?** The verb: grade these submissions, find the broken deployment, find the next chapter meeting. It decides what leads, what follows, what hides.
+- **What must they accomplish?** The verb: grade these submissions, find the broken deployment, find the next chapter meeting. It decides what leads, what follows, what hides. Write each role's top three tasks (who, what they came to do, how often). On a page the visitor's tasks are usually: understand what this is and for whom, judge whether it fits (proof, price, details), take the next step. If a brief already fixes sections, views or flows, check them against these tasks and flag any conflict before building, even when nobody is there to confirm.
 - **What should it feel like?** In words that mean something. "Clean and modern" means nothing. Warm like a notebook, cold like a terminal, dense like a trading floor, calm like a reading app.
 
 If the brief does not say what the subject is, propose one concrete subject, audience and primary job, and confirm. If context allows a responsible assumption, state it in one line and proceed. Use what you already know about the client's preferences as a hint.
@@ -209,13 +209,13 @@ Outlines, borders, numbering, eyebrows, dividers and labels encode information; 
 
 Motion is felt, not watched. These rules are for the product's own UI. A demo is the exception: its storytelling motion is watched on purpose and follows Demo mode's pace and easing.
 
-- **Should it animate at all?** Actions repeated many times a day (shortcuts, command palette) get none. Occasional surfaces (menus, modals, toasts) get standard motion. Motion that answers an action and shows what changed is welcome; ambient motion is not.
+- **Should it animate at all?** Actions repeated many times a day (shortcuts, command palette) get none. Occasional surfaces (menus, modals, toasts) get standard motion. Motion that answers an action and shows what changed is welcome; ambient motion is not, apart from the parallax exception below.
 - On load, at most one orchestrated moment: a short fade with a 6–12px rise, staggered 40–60ms over at most six items. No fade-up on every section, no hover transition on every card.
 - **Easing, by job.** Entering and interactive motion: `cubic-bezier(0.22, 1, 0.36, 1)`, or web-motion's `--ease-out`, `cubic-bezier(0.23, 1, 0.32, 1)`, which never differs from it by more than 1.1% of the travel; pick one per project. Movement across the screen: `cubic-bezier(0.77, 0, 0.175, 1)`. Drawers and sheets: `cubic-bezier(0.32, 0.72, 0, 1)`. Constant motion (spinners, progress): `linear`. The gate accepts exactly these; keyword easings (`ease`, `ease-out`) fail it even where web-motion allows them. Never `ease-in`.
 - Durations (as web-motion §3.4): hover 100–150ms; press 100–160; tooltips 125–200; menus 150–250; card and list entrances 200–300; modals 200–300; drawers and sheets 300–500; up to 500 only for the one on-load moment.
 - Press feedback `scale(0.97)` on `:active`. Nothing appears from `scale(0)`: start at 0.95 and opacity 0. Popovers scale from their trigger; modals from center.
 - Transition only named properties (color, background, border, opacity, transform). Never `transition: all`, never width, height, top, left or margins. Changed numbers may tween.
-- Remove pulse, ping, shimmer, breathing glows, floating, parallax, bouncy springs and `hover:scale` on cards.
+- Remove pulse, ping, shimmer, breathing glows, floating, bouncy springs and `hover:scale` on cards. Remove parallax too. The one exception is parallax on marketing, hero and storytelling pages, never a work UI: CSS scroll-driven (`animation-timeline`) behind `@supports`, never a JS scroll listener, and off entirely under reduced motion (`web-motion` §6.1 has the recipe when it is available).
 - Respect `prefers-reduced-motion`: keep opacity and color, drop travel.
 
 ## Quality floor (every build, unannounced)
@@ -312,7 +312,7 @@ Every component passes its own gate before you build the next one. A failed gate
 **Run it headless.** Write the script below to `gate.js`, then:
 
 ```bash
-npm i playwright && npx playwright install chromium   # skip if Playwright is already installed
+npm i playwright@1.65.1 && npx playwright@1.65.1 install chromium   # skip if Playwright is already installed
 node gate.js path/to/page.html                         # or a URL; --widths 1440,768,390 to add widths
 ```
 
@@ -708,6 +708,8 @@ Render and look, at most three rounds: screenshot desktop and phone, critique, f
 
 - **Swap test:** swap your typeface for the usual one and your layout for a template. Where nothing would change, you defaulted. Swap in another product's name: if the screen still fits, push the copy, visual and signature harder.
 - **Squint test:** blurred, hierarchy still reads and nothing jumps out.
+- **Task test:** walk each role's most frequent task from a cold start at 390px and write down the screens, scrolls and clicks it takes. *App screen:* the most frequent task starts on the first screen, above the fold, with its action visible (not just its status); one task lives in one place, not in a view and again behind a filter. *Page:* the first screen at 390px says what it is, for whom, and shows the primary call to action without scrolling; price or how to get it is one click or one scroll away when the product has one; one primary call to action, repeated, never competing ones. *Both:* no navigation item, link or button leads a role to a dead end ("Only editors can...", "Coming soon", an empty anchor); hide it for that role or remove it.
+- **Change test:** every action that changes something (publish, approve, delete, send, sign up, buy, book) says what will happen before it happens and confirms after. *App screen:* shared-state changes show what will change (title, version, who is affected) and ask once; nothing irreversible sits as a one-click button in a table row; one clear save path per state, and a save that changes something people already signed or approved says so beside the button. *Page:* forms state what happens after submit, validate next to the field, and confirm success on the page; consent boxes start unchecked; no confirmshaming, hidden costs or pre-selected add-ons (dark patterns, Gray et al. 2018, https://doi.org/10.1145/3173574.3174108). *In Polish,* report what either test finds; change features, content or order only if asked.
 - **Signature test:** point to the specific places the signature appears.
 - **Token test:** read the CSS variables aloud; they should belong to this product.
 
@@ -722,7 +724,7 @@ Checklist:
 - [ ] Tabular figures in one format; nested radii add up
 - [ ] Every state present: hover, focus, active, disabled, loading, empty, error
 - [ ] First screen composed as a whole; no dead empty band; a real visual or product preview, never filler
-- [ ] Motion: only the curves Motion names (Demo motion's two inside a `data-stage`), no bouncy motion, no animated layout properties, reduced motion respected; auto-playing loops, other than spinners and progress, only in a demo with a Pause control
+- [ ] Motion: only the curves Motion names (Demo motion's two inside a `data-stage`), no bouncy motion, parallax only on marketing, hero and storytelling pages, no animated layout properties, reduced motion respected; auto-playing loops, other than spinners and progress, only in a demo with a Pause control
 - [ ] Every component gate passes at 1440 and 390, demo stages excluded (log totals in the report)
 - [ ] Quality floor met; existing flows still work
 - [ ] Brand conflicts, sample content and unverified claims listed in the report
